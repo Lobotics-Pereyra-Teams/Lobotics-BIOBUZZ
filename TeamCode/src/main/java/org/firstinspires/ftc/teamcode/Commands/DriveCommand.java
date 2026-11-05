@@ -14,10 +14,7 @@ public class DriveCommand extends CommandBase {
     public DriveCommand(AutoSubsystem autoSubsystem, Gamepad gamepad) {
         this.autoSubsystem = autoSubsystem;
         this.gamepad = gamepad;
-    }
-
-    @Override
-    public void initialize() {
+        addRequirements(autoSubsystem);
     }
 
     @Override
@@ -25,11 +22,4 @@ public class DriveCommand extends CommandBase {
         autoSubsystem.driveFollower(gamepad.left_stick_y, gamepad.left_stick_x, gamepad.right_stick_y);
     }
 
-    @Override
-    public void end(boolean interrupted){}
-
-    @Override
-    public boolean isFinished(){
-        return false;
-    }
 }
