@@ -19,6 +19,8 @@ public class Constants {
 
     public static class IntakeConstants {
         public static final String motorName = "intake";
+        public static final String leftFlowerName = "left_flower";
+        public static final String rightFlowerName = "right_flower";
         public static final double power = 1.0;
     }
 }
