@@ -29,8 +29,8 @@ public class TeleOpTest extends LinearOpMode {
     private Follower follower;
     private DrivePowers powers;
 
-    DcMotor intake;
-    DcMotor shooter;
+    DcMotorEx intake;
+    DcMotorEx shooter;
 
     CRServo conveyor;
 
@@ -38,8 +38,8 @@ public class TeleOpTest extends LinearOpMode {
     @Override
     public void runOpMode() {
         follower = Constants.create(hardwareMap);
-        intake = hardwareMap.dcMotor.get("intake");
-        shooter = hardwareMap.dcMotor.get("shooter");
+        intake = hardwareMap.get(DcMotorEx.class, "intake");
+        shooter = hardwareMap.get(DcMotorEx.class,"shooter");
         conveyor = hardwareMap.get(CRServo.class, "conveyor");
 
         // run until the end of the match (driver presses STOP)
@@ -60,7 +60,7 @@ public class TeleOpTest extends LinearOpMode {
 
             if (gamepad1.a) {
                 shooter.setPower(1);
-                conveyor.setPower(0.1);
+                conveyor.setPower(0.5);
             } else {
                 shooter.setPower(0);
                 conveyor.setPower(0);
@@ -72,11 +72,12 @@ public class TeleOpTest extends LinearOpMode {
                 intake.setPower(0);
             }
 
+            telemetry.addData("velocidad del shooter: ", shooter.getVelocity());
             //telemetry.addData("X", follower.pose().x());
             //telemetry.addData("Y", follower.pose().y());
             //telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
             //telemetry.addData("Follower Mode", follower.mode());
-            //telemetry.update();
+            telemetry.update();
 
             //Button downGamepad = new GamepadButton(gamepadEx, GamepadKeys.Button.DPAD_DOWN);
             //downGamepad.whenHeld(AutoCommands.autoAlign(follower));

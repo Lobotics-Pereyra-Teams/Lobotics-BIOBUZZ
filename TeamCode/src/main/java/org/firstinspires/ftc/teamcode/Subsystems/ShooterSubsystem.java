@@ -19,7 +19,6 @@ public class ShooterSubsystem extends SubsystemBase {
                     Constants.ShooterConstants.shooter_kD,
                     Constants.ShooterConstants.shooter_kF);
     private final DcMotorEx m_shooter;
-
     private final Telemetry telemetry;
 
     public ShooterSubsystem(HardwareMap hardwareMap, Telemetry telemetry) {
