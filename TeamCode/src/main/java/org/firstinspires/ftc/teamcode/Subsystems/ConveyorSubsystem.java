@@ -12,7 +12,7 @@ public class ConveyorSubsystem extends SubsystemBase {
     private final CRServo m_conveyor;
     public ConveyorSubsystem(HardwareMap hardwareMap){
         m_conveyor = hardwareMap.get(CRServo.class, Constants.ConveyorConstants.servoName);
-        m_conveyor.setDirection(DcMotorSimple.Direction.FORWARD);
+        m_conveyor.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
     public void setPower(double power) {

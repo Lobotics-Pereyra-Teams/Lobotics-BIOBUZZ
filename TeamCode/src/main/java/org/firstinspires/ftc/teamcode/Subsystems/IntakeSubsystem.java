@@ -21,8 +21,8 @@ public class IntakeSubsystem extends SubsystemBase {
         m_Intake.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         m_Intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
-        m_rightFlower.setDirection(DcMotorSimple.Direction.REVERSE);
-        m_leftFlower.setDirection(DcMotorSimple.Direction.FORWARD);
+        m_rightFlower.setDirection(DcMotorSimple.Direction.FORWARD);
+        m_leftFlower.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
     public void runIntake(double power) {
