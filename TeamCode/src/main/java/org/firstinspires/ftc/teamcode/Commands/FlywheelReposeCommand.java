@@ -14,6 +14,6 @@ public class FlywheelReposeCommand extends CommandBase {
 
     @Override
     public void execute() {
-        shooterSubsystem.runVelocity(Constants.ShooterConstants.reposeTicksPerSecond);
+        shooterSubsystem.reposeShooter();
     }
 }

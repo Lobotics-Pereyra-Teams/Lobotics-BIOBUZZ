@@ -36,4 +36,9 @@ public class IntakeSubsystem extends SubsystemBase {
         m_rightFlower.setPower(0);
         m_leftFlower.setPower(0);
     }
+
+    @Override
+    public void periodic() {
+        //set periodic
+    }
 }

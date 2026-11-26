@@ -80,17 +80,16 @@ public class TeleOpTest extends LinearOpMode {
              */
 
             //follower.manual(powers);
-            follower.manual(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
+            follower.manual(-gamepad1.left_stick_y, gamepad1.left_stick_x, -gamepad1.right_stick_x);
             follower.update();
 
             if (!gamepad1.a) {
                 tiempoInicio = time;
-                shooter.setVelocity(org.firstinspires.ftc.teamcode.Utilities.Constants.ShooterConstants.reposeTicksPerSecond);
             }
 
             if (gamepad1.a) {
                 shooter.setVelocity(org.firstinspires.ftc.teamcode.Utilities.Constants.ShooterConstants.shootTicksPerSecond);
-                if ((time - tiempoInicio) > .5) {
+                if ((time - tiempoInicio) > 1.0) {
                     conveyor.setPower(1);
                 }
             } else {
@@ -106,6 +105,9 @@ public class TeleOpTest extends LinearOpMode {
                 intake.setPower(0);
                 leftFlower.setPower(0);
                 rightFlower.setPower(0);
+            }
+
+            if (gamepad1.y) {
             }
 
             telemetry.addData("angle del shooter: ", shooter.getVelocity(AngleUnit.DEGREES));

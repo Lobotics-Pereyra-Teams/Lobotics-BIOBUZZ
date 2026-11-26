@@ -1,15 +1,14 @@
 package org.firstinspires.ftc.teamcode.Utilities;
 
+import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.Command;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
-import com.seattlesolvers.solverslib.command.Commands;
 import com.seattlesolvers.solverslib.command.Subsystem;
 
 import org.firstinspires.ftc.teamcode.Subsystems.AutoSubsystem;
-import org.firstinspires.ftc.teamcode.Subsystems.ConveyorSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.ShooterSubsystem;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -21,15 +20,10 @@ public abstract class GlobalOpMode extends OpMode {
 
     public AutoSubsystem autoSubsystem;
     public ShooterSubsystem shooterSubsystem;
-    public ConveyorSubsystem conveyorSubsystem;
     public IntakeSubsystem intakeSubsystem;
     public GlobalOpMode(AllianceSelector allianceSelector, boolean isAuto) {
         this.currentAlliance = allianceSelector;
         this.isAuto = isAuto;
-        register(autoSubsystem = new AutoSubsystem(follower, currentAlliance),
-                shooterSubsystem = new ShooterSubsystem(hardwareMap, telemetry),
-                conveyorSubsystem = new ConveyorSubsystem(hardwareMap),
-                intakeSubsystem = new IntakeSubsystem(hardwareMap));
     }
 
     public void schedule(Command... commands){
@@ -46,10 +40,22 @@ public abstract class GlobalOpMode extends OpMode {
 
     public void run() {}
 
+    public Pose initPose() {
+        PoseFactory p = PoseFactory.degrees();
+        return p.of(
+                org.firstinspires.ftc.teamcode.Utilities.Constants.PosesConstants.initialPose.getX(),
+                org.firstinspires.ftc.teamcode.Utilities.Constants.PosesConstants.initialPose.getY(),
+                org.firstinspires.ftc.teamcode.Utilities.Constants.PosesConstants.initialPose.getHeading()
+        );
+    }
+
     @Override
     public void init() {
         follower = Constants.create(hardwareMap);
-        register(autoSubsystem = new AutoSubsystem(follower, currentAlliance));
+        register(autoSubsystem = new AutoSubsystem(follower, currentAlliance, telemetry),
+                shooterSubsystem = new ShooterSubsystem(hardwareMap),
+                intakeSubsystem = new IntakeSubsystem(hardwareMap));
+        follower.setPose(initPose());
         follower.update();
         initialize();
     }
@@ -63,9 +69,17 @@ public abstract class GlobalOpMode extends OpMode {
 
     @Override
     public void loop() {
+        telemetry.addData("X", follower.pose().x());
+        telemetry.addData("Y", follower.pose().y());
+        telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
+        telemetry.addData("Follower Mode", follower.mode());
+        telemetry.addData("Shooter Velocity", shooterSubsystem.getVelocity());
+        telemetry.update();
+
         CommandScheduler.getInstance().run();
         run();
         follower.update();
+        telemetry.update();
     }
 
     public abstract void initialize();

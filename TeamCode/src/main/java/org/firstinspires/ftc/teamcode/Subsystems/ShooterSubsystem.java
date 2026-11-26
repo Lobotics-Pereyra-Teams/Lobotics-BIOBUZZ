@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.Subsystems;
 
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -19,34 +20,49 @@ public class ShooterSubsystem extends SubsystemBase {
                     Constants.ShooterConstants.shooter_kD,
                     Constants.ShooterConstants.shooter_kF);
     private final DcMotorEx m_shooter;
-    private final Telemetry telemetry;
+    private final CRServo m_conveyor;
 
-    public ShooterSubsystem(HardwareMap hardwareMap, Telemetry telemetry) {
-        this.telemetry = telemetry;
+    public ShooterSubsystem(HardwareMap hardwareMap) {
 
-        m_shooter = hardwareMap.get(DcMotorEx.class, Constants.ShooterConstants.motorName);
+        m_shooter = hardwareMap.get(DcMotorEx.class, Constants.ShooterConstants.shooterName);
         m_shooter.setDirection(DcMotorSimple.Direction.FORWARD);
         m_shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         m_shooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
         m_shooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, shooterPIDF);
+
+        m_conveyor = hardwareMap.get(CRServo.class, Constants.ShooterConstants.servoName);
+        m_conveyor.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
-    public void runVelocity(double ticksPerSecond) {
-        m_shooter.setVelocity(ticksPerSecond);
+    public void runShooter() {
+        m_shooter.setVelocity(Constants.ShooterConstants.shootTicksPerSecond);
     }
 
-    public void stop() {
+    public void runConveyor() {
+        m_conveyor.setPower(Constants.ShooterConstants.conveyorPower);
+    }
+
+    public void reposeShooter() {
+        m_shooter.setVelocity(Constants.ShooterConstants.reposeTicksPerSecond);
+    }
+
+    public void stopShooter() {
         m_shooter.setPower(0);
     }
 
-    public void setPower(double power) {
+    public void stopConveyor() {
+        m_conveyor.setPower(0);
+    }
+
+    public void setPowerShooter(double power) {
         m_shooter.setPower(power);
     }
 
+    public double getVelocity() { return m_shooter.getVelocity(); }
+
     @Override
     public void periodic(){
-        telemetry.addData("Shooter Velocity", m_shooter.getVelocity());
-        telemetry.update();
+        //set periodic
     }
 }

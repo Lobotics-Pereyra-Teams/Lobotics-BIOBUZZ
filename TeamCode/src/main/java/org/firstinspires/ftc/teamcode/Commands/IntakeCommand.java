@@ -5,9 +5,9 @@ import com.seattlesolvers.solverslib.command.CommandBase;
 import org.firstinspires.ftc.teamcode.Subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.Utilities.Constants;
 
-public class IntakeCommands extends CommandBase {
+public class IntakeCommand extends CommandBase {
     private final IntakeSubsystem intakeSubsystem;
-    public IntakeCommands(IntakeSubsystem intakeSubsystem) {
+    public IntakeCommand(IntakeSubsystem intakeSubsystem) {
         this.intakeSubsystem = intakeSubsystem;
         addRequirements(intakeSubsystem);
     }
