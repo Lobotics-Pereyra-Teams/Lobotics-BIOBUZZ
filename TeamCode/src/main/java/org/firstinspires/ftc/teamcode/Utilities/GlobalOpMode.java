@@ -79,7 +79,6 @@ public abstract class GlobalOpMode extends OpMode {
         CommandScheduler.getInstance().run();
         run();
         follower.update();
-        telemetry.update();
     }
 
     public abstract void initialize();

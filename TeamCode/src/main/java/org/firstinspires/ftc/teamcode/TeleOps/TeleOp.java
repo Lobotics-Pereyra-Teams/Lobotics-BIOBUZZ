@@ -33,7 +33,7 @@ public class TeleOp extends GlobalOpMode {
         CommandScheduler.getInstance().setDefaultCommand(autoSubsystem, new DriveCommand(autoSubsystem, gamepad1));
 
         autoShoot.whileActiveOnce(new SequentialCommandGroup(
-                new GoToPoseCommand(follower, currentAlliance),
+                new GoToPoseCommand(follower,autoSubsystem, currentAlliance),
                 new ShootCommand(shooterSubsystem)
         ));
         intake.whileActiveOnce(new IntakeCommand(intakeSubsystem));
