@@ -5,6 +5,7 @@ import org.firstinspires.ftc.teamcode.Commands.GoToPoseCommand;
 import org.firstinspires.ftc.teamcode.Commands.IntakeCommand;
 import org.firstinspires.ftc.teamcode.Commands.ShootCommand;
 import org.firstinspires.ftc.teamcode.Utilities.AllianceSelector;
+import org.firstinspires.ftc.teamcode.Utilities.Constants;
 import org.firstinspires.ftc.teamcode.Utilities.GlobalOpMode;
 import static org.firstinspires.ftc.teamcode.Subsystems.AutoSubsystem.currentPose;
 
@@ -24,21 +25,22 @@ public class TeleOp extends GlobalOpMode {
 
     @Override
     public void initialize() {
+
+        follower.setPose(currentPose);
         gamepad = new GamepadEx(gamepad1);
         Trigger autoShoot = new Trigger(()-> gamepad1.right_trigger>=0.3);
         Trigger intake = new Trigger(()-> gamepad1.left_trigger>=0.3);
         Button manualShoot = new GamepadButton(gamepad, GamepadKeys.Button.RIGHT_BUMPER);
 
-        follower.setPose(currentPose);
         CommandScheduler.getInstance().setDefaultCommand(autoSubsystem, new DriveCommand(autoSubsystem, gamepad1));
 
-        autoShoot.whileActiveOnce(new SequentialCommandGroup(
+
+        autoShoot.whileActiveOnce(new ShootCommand(shooterSubsystem));
+        intake.whileActiveOnce(new IntakeCommand(intakeSubsystem));
+        manualShoot.whileHeld(new SequentialCommandGroup(
                 new GoToPoseCommand(follower,autoSubsystem, currentAlliance),
                 new ShootCommand(shooterSubsystem)
         ));
-        intake.whileActiveOnce(new IntakeCommand(intakeSubsystem));
-        manualShoot.whileActiveOnce(new ShootCommand(shooterSubsystem));
-        intake.whileActiveOnce(new IntakeCommand(intakeSubsystem));
     }
 
     @Override

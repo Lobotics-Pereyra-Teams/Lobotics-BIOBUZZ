@@ -23,8 +23,7 @@ public class ShootCommand extends CommandBase {
     @Override
     public void execute() {
         shooterSubsystem.runShooter();
-
-        if (timer.seconds() >= 1.0) {
+        if (shooterSubsystem.getVelocity() >= Constants.ShooterConstants.tickToConveyor) {
             shooterSubsystem.runConveyor();
         }
     }

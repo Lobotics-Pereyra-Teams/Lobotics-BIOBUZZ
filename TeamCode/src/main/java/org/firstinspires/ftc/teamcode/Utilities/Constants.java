@@ -16,6 +16,7 @@ public class Constants {
         public static final String servoName = "conveyor";
         public static final double conveyorPower = 1.0;
         public static final double waitSeconds = 1.0;
+        public static final int tickToConveyor = 1250;
         public static final double maxTicksPerSecond = 2400;
         public static final double maxDegreesRate = 310;
         public static final double shootTicksPerSecond = 1300;

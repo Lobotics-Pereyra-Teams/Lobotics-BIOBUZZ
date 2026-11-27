@@ -26,6 +26,15 @@ public class Auto1 extends GlobalOpMode {
     private Pose scorePose;
     private Pose park;
 
+    public Pose initPose() {
+        PoseFactory p = PoseFactory.degrees();
+        return p.of(
+                org.firstinspires.ftc.teamcode.Utilities.Constants.PosesConstants.initialPose.getX(),
+                org.firstinspires.ftc.teamcode.Utilities.Constants.PosesConstants.initialPose.getY(),
+                org.firstinspires.ftc.teamcode.Utilities.Constants.PosesConstants.initialPose.getHeading()
+        );
+    }
+
     public Auto1(AllianceSelector allianceSelector) {
         super(allianceSelector, true);
     }

@@ -40,22 +40,12 @@ public abstract class GlobalOpMode extends OpMode {
 
     public void run() {}
 
-    public Pose initPose() {
-        PoseFactory p = PoseFactory.degrees();
-        return p.of(
-                org.firstinspires.ftc.teamcode.Utilities.Constants.PosesConstants.initialPose.getX(),
-                org.firstinspires.ftc.teamcode.Utilities.Constants.PosesConstants.initialPose.getY(),
-                org.firstinspires.ftc.teamcode.Utilities.Constants.PosesConstants.initialPose.getHeading()
-        );
-    }
-
     @Override
     public void init() {
         follower = Constants.create(hardwareMap);
         register(autoSubsystem = new AutoSubsystem(follower, currentAlliance, telemetry),
                 shooterSubsystem = new ShooterSubsystem(hardwareMap),
                 intakeSubsystem = new IntakeSubsystem(hardwareMap));
-        follower.setPose(initPose());
         follower.update();
         initialize();
     }
