@@ -31,8 +31,6 @@ import java.util.Set;
 @Autonomous
 public class ExampleAuto extends OpMode {
     private Follower follower;
-
-    private DcMotorEx motor = hardwareMap.get(DcMotorEx.class, "motor");
     private final PoseFactory p = PoseFactory.degrees();
     private final Pose startPose = p.of(0, 0, 0);
     private final Pose scorePose = p.of(5, 8, 45);
@@ -63,59 +61,10 @@ public class ExampleAuto extends OpMode {
     private Command autoRoutine() {
         return sequential(
                 follow(follower, startToScore()),
-                shoot().until(()-> time >1000),
+                //hhh,
                 follow(follower, park()));
     }
 
-
-    private Command shoot() {
-        return new Command() {
-            @Override
-            public Set<Object> requirements() {
-                return Collections.emptySet();
-            }
-
-            @Override
-            public int priority() {
-                return 0;
-            }
-
-            @Override
-            public InterruptedBehavior interruptedBehavior() {
-                return null;
-            }
-
-            @Override
-            public ConflictBehavior conflictBehavior() {
-                return null;
-            }
-
-            @Override
-            public BlockedBehavior blockedBehavior() {
-                return null;
-            }
-
-            @Override
-            public void start() {
-
-            }
-
-            @Override
-            public boolean done() {
-                return false;
-            }
-
-            @Override
-            public void execute() {
-                motor.setPower(1);
-            }
-
-            @Override
-            public void end(EndCondition endCondition) {
-                motor.setPower(0);
-            }
-        };
-    }
 
     /*
     private Path park() {

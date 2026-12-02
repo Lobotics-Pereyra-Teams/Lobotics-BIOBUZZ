@@ -37,9 +37,9 @@ public class AutoSubsystem extends SubsystemBase {
 
         powers = ManualDrive.fieldCentric(
                 -gamepad.left_stick_y * driveMultiplier,
-                gamepad.left_stick_x * driveMultiplier,
+                -gamepad.left_stick_x * driveMultiplier,
                 -gamepad.right_stick_x * driveMultiplier,
-                -follower.pose().heading()
+                follower.pose().heading()
         );
 
         follower.manual(powers);
