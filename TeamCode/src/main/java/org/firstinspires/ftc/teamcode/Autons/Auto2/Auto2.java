@@ -37,11 +37,17 @@ public class Auto2 extends GlobalOpMode {
                 new ShootCommand(shooterSubsystem).withTimeout(7000),
                 new FollowPathCommand(follower, autoSubsystem, GoToIntake()),
                 new ParallelCommandGroup(
-                        new FollowPathCommand(follower, autoSubsystem, Intake()),
-                        new IntakeCommand(intakeSubsystem).withTimeout(4000)
+                        new SequentialCommandGroup(
+                                new FollowPathCommand(follower, autoSubsystem, Intake()),
+                                new FollowPathCommand(follower, autoSubsystem, Intake2()),
+                                new FollowPathCommand(follower, autoSubsystem, Intake3())
+                        ),
+                        new IntakeCommand(intakeSubsystem).withTimeout(5500)
                 ),
+                new FollowPathCommand(follower, autoSubsystem, ReadyToShoot2()),
                 new FollowPathCommand(follower, autoSubsystem, GoToShoot2()),
-                new ShootCommand(shooterSubsystem).withTimeout(7000),
+                new ShootCommand(shooterSubsystem).withTimeout(5000),
+                new FollowPathCommand(follower, autoSubsystem, ReadyToPark()),
                 new FollowPathCommand(follower, autoSubsystem, park())
         );
     }
@@ -57,14 +63,17 @@ public class Auto2 extends GlobalOpMode {
     }
 
     Pose controlPoint = p.of(26,40, 45);
-    Pose controlPointPark = p.of(37,90, 0);
-    Pose readyForIntake = p.of(10.0, 15.5, 90);
-    Pose intake = p.of(10.0, 12.0, 90);
-    Pose parkPoint = p.of(11.5, 94, 0);
+    Pose controlPointPark = p.of(37,100, 270);
+    Pose readyForIntake = p.of(20, 18.5, 45);
+    Pose intake = p.of(11.5, 12.5, 45);
+    Pose intake2 = p.of(11.5, 12.5, 0);
+    Pose intake3 = p.of(9.5, 9.25, 0);
+    Pose parkPoint = p.of(11.5, 94, 270);
     Pose controlPoint2 = p.of(25.5, 110.0, 0);
+    Pose readyForShootA = p.of(57.5, 120,270);
 
     private Path GoToShoot1() {
-        return curve(Constants.PosesConstants.initialPose, controlPoint, Constants.PosesConstants.pointToShootB)
+        return line(Constants.PosesConstants.initialPose, Constants.PosesConstants.pointToShootB)
                 .linear(Constants.PosesConstants.initialPose, Constants.PosesConstants.pointToShootB);
     }
 
@@ -73,11 +82,28 @@ public class Auto2 extends GlobalOpMode {
     }
 
     private Path Intake() {
-        return  line(readyForIntake, intake).linear(readyForIntake, intake).with(org.firstinspires.ftc.teamcode.pedro.Constants.foresightConfig.maxPathSpeed.at(0.4));
+        return  line(readyForIntake, intake).linear(readyForIntake, intake).with(org.firstinspires.ftc.teamcode.pedro.Constants.foresightConfig.maxPathSpeed.at(0.2));
+    }
+    private Path Intake2() {
+        return  line(intake, intake2).linear(intake, intake2).with(org.firstinspires.ftc.teamcode.pedro.Constants.foresightConfig.headingDriveRatio.at(0.2)).with(org.firstinspires.ftc.teamcode.pedro.Constants.foresightConfig.maxPathSpeed.at(0.2))
+                .with(org.firstinspires.ftc.teamcode.pedro.Constants.foresightConfig.maxAccelerationConstraint.at(0.2));
+    }
+
+    private Path Intake3() {
+        return line(intake2, intake3).linear(intake2, intake3).with(org.firstinspires.ftc.teamcode.pedro.Constants.foresightConfig.headingDriveRatio.at(0.2)).with(org.firstinspires.ftc.teamcode.pedro.Constants.foresightConfig.maxPathSpeed.at(0.2))
+                .with(org.firstinspires.ftc.teamcode.pedro.Constants.foresightConfig.maxAccelerationConstraint.at(0.2));
+    }
+
+    private Path ReadyToShoot2() {
+        return curve(currentPose, controlPoint2, readyForShootA).linear(currentPose, readyForShootA).with(org.firstinspires.ftc.teamcode.pedro.Constants.foresightConfig.maxPathSpeed.at(1.0));
     }
 
     private Path GoToShoot2() {
-        return curve(intake, controlPoint2, Constants.PosesConstants.pointToShootA).linear(intake, Constants.PosesConstants.pointToShootA).with(org.firstinspires.ftc.teamcode.pedro.Constants.foresightConfig.maxPathSpeed.at(1.0));
+        return line(readyForShootA, Constants.PosesConstants.pointToShootA).linear(readyForShootA, Constants.PosesConstants.pointToShootA);
+    }
+
+    private Path ReadyToPark() {
+        return curve(currentPose,controlPointPark,  parkPoint).linear(currentPose, parkPoint);
     }
 
     private Path park() {

@@ -16,13 +16,13 @@ public class Constants {
         public static final String shooterName = "shooter";
         public static final String servoName = "conveyor";
         public static final double conveyorPower = 1.0;
-        public static final int tickToConveyor = 1150;
+        public static final int tickToConveyor = 1200;
         public static final double maxTicksPerSecond = 2400;
         public static final double maxDegreesRate = 310;
-        public static final double shootTicksPerSecond = 1200;
+        public static final double shootTicksPerSecond = 1250;
         public static final double reposeTicksPerSecond = 500;
-        public static final double shooter_kP = 110; //Modificar el valor si la respuesta de correción del shooter es lenta
-        public static final double shooter_kI = 1.0; //Si oscila, bajar el valor P y I
+        public static final double shooter_kP = 80; //Modificar el valor si la respuesta de correción del shooter es lenta
+        public static final double shooter_kI = 0.1; //Si oscila, bajar el valor P y I
         public static final double shooter_kD = 0; //Para shooters, rara vez se usa
         public static final double shooter_kF = 32767 / maxTicksPerSecond;
     }
@@ -32,16 +32,16 @@ public class Constants {
         private static final PoseFactory p = PoseFactory.degrees();
         public static final Pose pointToShootB = p.of(57, 12.5, 90);
         public static final Pose pointToShootA = p.of(57.5, 129.5,270);
-        public static final Pose initialPose = p.of(9.4, 9.4, 0);
+        public static final Pose initialPose = p.of(56.0, 9.4, 90);
         public static final Pose initialPoseMirrorY = p.mirrorY(70.5).of(9.4, 9.4, 0);
         public static final double midField = 70.5;
         public static final double pointToControlAY = midField + 30.5;
         public static final double pointToControlBY = midField - 30.5;
         public static final double pointToControlRX = midField - 24.5;
         public static final double pointToControlBX = midField + 24.5;
-        public static final Pose controlPointRB = p.of(pointToShootB.x() - 35.0, pointToShootB.y() + 20.5, 90);
+        public static final Pose controlPointRB = p.of(pointToShootB.x() - 30.0, pointToShootB.y() + 20.5, 90);
         public static final Pose controlPointBB = p.of(pointToShootB.x() + 50.0, pointToShootB.y(), 90);
-        public static final Pose controlPointRA = p.of(pointToShootA.x() - 25.0, pointToShootA.y() + 20.5,270);
+        public static final Pose controlPointRA = p.of(pointToShootA.x() - 30.0, pointToShootA.y() + 20.5,270);
         public static final Pose controlPointBA = p.of(pointToShootA.x() + 50.0, pointToShootA.y(),270);
     }
 

@@ -52,12 +52,12 @@ public class Auto1 extends GlobalOpMode {
         currentPose = follower.pose();
     }
 
-    Pose controlPoint = p.of(26,40, 45);
+    //Pose controlPoint = p.of(26,40, 45);
     Pose controlPointPark = p.of(17.5,15.0, 45);
     Pose parkPoint = p.of(11.5, 94, 0);
 
     private Path GoToShoot1() {
-        return  curve(Constants.PosesConstants.initialPose, controlPoint, Constants.PosesConstants.pointToShootB)
+        return  line(Constants.PosesConstants.initialPose, Constants.PosesConstants.pointToShootB)
                 .linear(Constants.PosesConstants.initialPose, Constants.PosesConstants.pointToShootB);
     }
 
