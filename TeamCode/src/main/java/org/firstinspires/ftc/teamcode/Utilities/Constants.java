@@ -33,7 +33,7 @@ public class Constants {
         public static final Pose pointToShootB = p.of(57, 12.5, 90);
         public static final Pose pointToShootA = p.of(57.5, 129.5,270);
         public static final Pose initialPose = p.of(56.0, 9.4, 90);
-        public static final Pose initialPoseMirrorY = p.mirrorY(70.5).of(9.4, 9.4, 0);
+        public static final Pose initialPoseMirrorY = p.mirrorY(70.5).of(32.0, 9.4, 270);
         public static final double midField = 70.5;
         public static final double pointToControlAY = midField + 30.5;
         public static final double pointToControlBY = midField - 30.5;

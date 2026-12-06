@@ -12,6 +12,7 @@ import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
 import com.seattlesolvers.solverslib.command.WaitCommand;
 
 import org.firstinspires.ftc.teamcode.Commands.FollowPathCommand;
+import org.firstinspires.ftc.teamcode.Commands.IntakeCommand;
 import org.firstinspires.ftc.teamcode.Commands.ShootCommand;
 import org.firstinspires.ftc.teamcode.Utilities.AllianceSelector;
 import org.firstinspires.ftc.teamcode.Utilities.Constants;
@@ -32,7 +33,13 @@ public class Auto3 extends GlobalOpMode {
         follower.setPose(Constants.PosesConstants.initialPoseMirrorY);
 
         autoCommands = new SequentialCommandGroup(
-                new WaitCommand(10000),
+                new FollowPathCommand(follower, autoSubsystem, ReadyToShoot1()),
+                new FollowPathCommand(follower, autoSubsystem, GoToShoot1()),
+                new WaitCommand(7000),
+                new ShootCommand(shooterSubsystem).withTimeout(7000),
+                new FollowPathCommand(follower, autoSubsystem, IntakeFlower()),
+                new IntakeCommand(intakeSubsystem).withTimeout(5000),
+                new FollowPathCommand(follower, autoSubsystem, ReadyToShoot1()),
                 new FollowPathCommand(follower, autoSubsystem, GoToShoot1()),
                 new ShootCommand(shooterSubsystem).withTimeout(7000),
                 new FollowPathCommand(follower, autoSubsystem, park())
@@ -49,16 +56,30 @@ public class Auto3 extends GlobalOpMode {
         currentPose = follower.pose();
     }
 
-    Pose parkPose = p.of(11.5, 118.0, 0);
-    Pose controlPoint1 = p.of(36.0, 102.0, 315);
+    Pose parkPose = p.of(11.5, 120.0, 0);
+    Pose controlPointRTS1 = p.of(30.5, 116.0, 270);
+    Pose readyForShootA = p.of(57.5, 120,270);
+    Pose controlPointToFlower = p.of(58.9, 116.0, 270);
+    Pose takeFlower = p.of(41.5, 127.0, 270);
+    Pose controlPointToPark = p.of(62.5, 113.5, 315);
 
     private Path GoToShoot1() {
-        return  curve(currentPose, controlPoint1, Constants.PosesConstants.pointToShootA)
+        return  line(currentPose, Constants.PosesConstants.pointToShootA)
                 .linear(currentPose, Constants.PosesConstants.pointToShootA);
     }
 
+    private Path ReadyToShoot1() {
+        return  curve(currentPose, controlPointRTS1, readyForShootA)
+                .linear(currentPose, readyForShootA);
+    }
+
+    private Path IntakeFlower() {
+        return curve(currentPose, controlPointToFlower, takeFlower)
+                .linear(currentPose, takeFlower);
+    }
+
     private Path park() {
-        return  line(currentPose, parkPose).linear(currentPose, parkPose);
+        return  curve(currentPose, controlPointToPark, parkPose).linear(currentPose, parkPose);
     }
 
 }
