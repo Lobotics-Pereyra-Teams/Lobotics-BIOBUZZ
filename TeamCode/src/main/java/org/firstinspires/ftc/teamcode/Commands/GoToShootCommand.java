@@ -15,9 +15,11 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 
 public class GoToShootCommand extends CommandBase {
     private final Follower follower;
+    private final Boolean isAlternative;
     private Pose currentPose;
-    public GoToShootCommand(Follower follower, AutoSubsystem m_autoSubsystem) {
+    public GoToShootCommand(Follower follower, AutoSubsystem m_autoSubsystem, Boolean isAlternative) {
         this.follower = follower;
+        this.isAlternative = isAlternative;
         addRequirements(m_autoSubsystem);
     }
 
@@ -25,9 +27,14 @@ public class GoToShootCommand extends CommandBase {
     public void initialize() {
         Scheduler.reset();
         currentPose = follower.pose();
-        Pose desiredPose = (currentPose.y() > Constants.PosesConstants.midField)
-                ? Constants.PosesConstants.pointToShootA
-                : Constants.PosesConstants.pointToShootB;
+        Pose desiredPose = (!isAlternative)
+                ? (currentPose.y() > Constants.PosesConstants.midField)
+                  ? Constants.PosesConstants.pointToShootA
+                  : Constants.PosesConstants.pointToShootB
+                :
+                (currentPose.y() > Constants.PosesConstants.midField)
+                ? Constants.PosesConstants.pointToShootAS
+                : Constants.PosesConstants.pointToShootBS;
 
         Scheduler.schedule(follow(follower, path(desiredPose)));
     }

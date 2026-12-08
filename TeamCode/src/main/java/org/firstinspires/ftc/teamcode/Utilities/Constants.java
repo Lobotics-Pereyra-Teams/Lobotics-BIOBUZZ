@@ -30,8 +30,10 @@ public class Constants {
     public static class PosesConstants {
 
         private static final PoseFactory p = PoseFactory.degrees();
-        public static final Pose pointToShootB = p.of(57, 12.5, 90);
-        public static final Pose pointToShootA = p.of(57.5, 129.5,270);
+        public static final Pose pointToShootB = p.of(57, 10.5, 90);
+        public static final Pose pointToShootBS = p.of(18.5, 13.5, 43.5);
+        public static final Pose pointToShootA = p.of(57, 129.5,270);
+        public static final Pose pointToShootAS = p.mirrorY(70.5).of(18.5, 13.5,43.5);
         public static final Pose initialPose = p.of(56.0, 9.4, 90);
         public static final Pose initialPoseMirrorY = p.mirrorY(70.5).of(32.0, 9.4, 270);
         public static final double midField = 70.5;

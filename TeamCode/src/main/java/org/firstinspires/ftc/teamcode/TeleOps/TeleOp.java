@@ -35,15 +35,24 @@ public class TeleOp extends GlobalOpMode {
         Button manualShoot = new GamepadButton(gamepad, GamepadKeys.Button.RIGHT_BUMPER);
         Button shootLeft = new GamepadButton(gamepad, GamepadKeys.Button.X);
         Button shootRight = new GamepadButton(gamepad, GamepadKeys.Button.B);
+        Button intakeOut = new GamepadButton(gamepad, GamepadKeys.Button.DPAD_DOWN);
+        Button autoShootAltern = new GamepadButton(gamepad, GamepadKeys.Button.Y);
 
         CommandScheduler.getInstance().setDefaultCommand(autoSubsystem, new DriveCommand(autoSubsystem, gamepad1));
 
         manualShoot.whileActiveOnce(new ShootCommand(shooterSubsystem));
 
-        intake.whileActiveOnce(new IntakeCommand(intakeSubsystem));
+        intake.whileActiveOnce(new IntakeCommand(intakeSubsystem, true));
+
+        intakeOut.whileActiveOnce(new IntakeCommand(intakeSubsystem, false));
 
         autoShoot.whileActiveContinuous(new SequentialCommandGroup(
-                new GoToShootCommand(follower, autoSubsystem),
+                new GoToShootCommand(follower, autoSubsystem, false),
+                new ShootCommand(shooterSubsystem)
+        ));
+
+        autoShootAltern.whileActiveOnce(new SequentialCommandGroup(
+                new GoToShootCommand(follower, autoSubsystem, true),
                 new ShootCommand(shooterSubsystem)
         ));
 

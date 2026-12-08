@@ -38,7 +38,7 @@ public class Auto3 extends GlobalOpMode {
                 new WaitCommand(7000),
                 new ShootCommand(shooterSubsystem).withTimeout(7000),
                 new FollowPathCommand(follower, autoSubsystem, IntakeFlower()),
-                new IntakeCommand(intakeSubsystem).withTimeout(5000),
+                new IntakeCommand(intakeSubsystem, true).withTimeout(5000),
                 new FollowPathCommand(follower, autoSubsystem, ReadyToShoot1()),
                 new FollowPathCommand(follower, autoSubsystem, GoToShoot1()),
                 new ShootCommand(shooterSubsystem).withTimeout(7000),
