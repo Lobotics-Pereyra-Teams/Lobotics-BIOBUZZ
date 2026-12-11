@@ -41,8 +41,8 @@ public class Constants {
             c -> {
                 c.name.set("pinpoint");
                 c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
-                c.xPodOffset.set(3.5);
-                c.yPodOffset.set(5.625);
+                c.xPodOffset.set(3.6835218414546937); // 3.6754205658679875
+                c.yPodOffset.set(5.802206204632136); // 5.844718152143824
                 c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
                 c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
                 c.globalDistanceUnit.set(DistanceUnit.INCH);

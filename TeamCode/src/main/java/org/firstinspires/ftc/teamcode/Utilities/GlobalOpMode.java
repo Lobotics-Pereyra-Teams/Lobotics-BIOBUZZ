@@ -43,7 +43,7 @@ public abstract class GlobalOpMode extends OpMode {
     @Override
     public void init() {
         follower = Constants.create(hardwareMap);
-        register(autoSubsystem = new AutoSubsystem(follower, currentAlliance, telemetry),
+        register(autoSubsystem = new AutoSubsystem(follower),
                 shooterSubsystem = new ShooterSubsystem(hardwareMap),
                 intakeSubsystem = new IntakeSubsystem(hardwareMap));
         follower.update();

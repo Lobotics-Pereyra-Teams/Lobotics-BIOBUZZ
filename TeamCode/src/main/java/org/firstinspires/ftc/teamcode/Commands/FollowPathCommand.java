@@ -4,15 +4,10 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Scheduler;
-import com.pedropathing.ivy.pedro.PedroCommands;
-import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.seattlesolvers.solverslib.command.CommandBase;
 
 import org.firstinspires.ftc.teamcode.Subsystems.AutoSubsystem;
-import org.firstinspires.ftc.teamcode.Utilities.AllianceSelector;
-import org.firstinspires.ftc.teamcode.Utilities.Constants;
-
 public class FollowPathCommand extends CommandBase {
     private final Follower follower;
     private final Path path;

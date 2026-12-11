@@ -8,7 +8,6 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Utilities.Constants;
 
 public class ShooterSubsystem extends SubsystemBase {
@@ -41,6 +40,14 @@ public class ShooterSubsystem extends SubsystemBase {
 
     public void runConveyor() {
         m_conveyor.setPower(Constants.ShooterConstants.conveyorPower);
+    }
+    public void reverseConveyor() {
+        m_conveyor.setPower(-Constants.ShooterConstants.conveyorPower);
+    }
+
+    public void reverseShooter() {
+        m_conveyor.setPower(-Constants.ShooterConstants.conveyorPower);
+        m_shooter.setPower(-Constants.ShooterConstants.conveyorPower);
     }
 
     public void reposeShooter() {

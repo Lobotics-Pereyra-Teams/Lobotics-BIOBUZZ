@@ -37,7 +37,7 @@ public class Auto1 extends GlobalOpMode {
 
         autoCommands = new SequentialCommandGroup(
                 new FollowPathCommand(follower, autoSubsystem, GoToShoot1()),
-                new ShootCommand(shooterSubsystem).withTimeout(7000),
+                new ShootCommand(shooterSubsystem).withTimeout(4000),
                 new FollowPathCommand(follower, autoSubsystem, park())
         );
     }
@@ -52,7 +52,6 @@ public class Auto1 extends GlobalOpMode {
         currentPose = follower.pose();
     }
 
-    //Pose controlPoint = p.of(26,40, 45);
     Pose controlPointPark = p.of(17.5,15.0, 45);
     Pose parkPoint = p.of(11.5, 94, 0);
 

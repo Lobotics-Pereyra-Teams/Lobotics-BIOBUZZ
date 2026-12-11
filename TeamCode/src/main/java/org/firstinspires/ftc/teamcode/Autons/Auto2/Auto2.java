@@ -36,14 +36,18 @@ public class Auto2 extends GlobalOpMode {
 
         autoCommands = new SequentialCommandGroup(
                 new FollowPathCommand(follower, autoSubsystem, GoToShoot1()),
-                new ShootCommand(shooterSubsystem).withTimeout(5500),
+                new ShootCommand(shooterSubsystem).withTimeout(3500),
                 new FollowPathCommand(follower, autoSubsystem, GoToIntake()),
                 new ParallelCommandGroup(
                         new SequentialCommandGroup(
                                 new FollowPathCommand(follower, autoSubsystem, Intake()),
-                                new WaitCommand(1500),
+                                new WaitCommand(1000),
                                 new FollowPathCommand(follower, autoSubsystem, IntakeMove()),
-                                new FollowPathCommand(follower, autoSubsystem, IntakeMove2())
+                                new FollowPathCommand(follower, autoSubsystem, IntakeMove2()),
+                                new WaitCommand(1000),
+                                new FollowPathCommand(follower, autoSubsystem, IntakeMove()),
+                                new FollowPathCommand(follower, autoSubsystem, IntakeMove2()),
+                                new WaitCommand(500)
                         ),
                         new IntakeCommand(intakeSubsystem, true).withTimeout(7000)
                 ),
@@ -54,8 +58,8 @@ public class Auto2 extends GlobalOpMode {
                 ),
                 new FollowPathCommand(follower, autoSubsystem, GoToShoot2()),
                 new ParallelCommandGroup(
-                        new ShootCommand(shooterSubsystem).withTimeout(5500),
-                        new IntakeCommand(intakeSubsystem, true).withTimeout(4500)
+                        new ShootCommand(shooterSubsystem).withTimeout(3500),
+                        new IntakeCommand(intakeSubsystem, true).withTimeout(3500)
                 ),
                 new FollowPathCommand(follower, autoSubsystem, ReadyToPark()),
                 new FollowPathCommand(follower, autoSubsystem, park())
@@ -72,35 +76,50 @@ public class Auto2 extends GlobalOpMode {
         currentPose = follower.pose();
     }
 
-    Pose controlPoint = p.of(26,40, 45);
+    Pose controlPoint = p.of(26,20, 45);
     Pose controlPointPark = p.of(37,100, 270);
     Pose readyForIntake = p.of(25.5, 9.5, 0);
-    Pose intake = p.of(9.5, 10.0, 0);
-    Pose intake2 = p.of(14, 10.0, 0);
+    Pose intake1 = p.of(11.5, 9.3, 0);
+    Pose intake2 = p.of(14, 9.3, 0);
+    Pose intake3 = p.of(9.6, 9.3, 0);
     Pose parkPoint = p.of(11.5, 94, 270);
     Pose readyToTravelPose = p.of(26, 20, 270);
     Pose controlPoint2 = p.of(25.5, 110.0, 0);
     Pose readyForShootA = p.of(57.5, 120,270);
+    Pose intakeFlower = p.of(53.1, 130.0, 270);
+    Pose intakeFlower2 = p.of(53.31, 130.01, 265);
 
     private Path GoToShoot1() {
         return line(Constants.PosesConstants.initialPose, Constants.PosesConstants.pointToShootB)
                 .linear(Constants.PosesConstants.initialPose, Constants.PosesConstants.pointToShootB);
     }
 
+    private Path ReadyToFlower() {
+        return line(currentPose, readyForShootA).linear(currentPose, readyForShootA);
+    }
+
+    private Path FlowerMove() {
+        return line(intakeFlower, intakeFlower2).linear(intakeFlower, intakeFlower2);
+    }
+
+    private Path CollectFromFlower() {
+        return line(currentPose, intakeFlower).linear(currentPose, intakeFlower).with(org.firstinspires.ftc.teamcode.pedro.Constants.foresightConfig.maxPathSpeed.at(1.0));
+    }
+
     private Path IntakeMove() {
-        return line(intake, intake2).linear(intake, intake2);
+        return line(currentPose, intake2).linear(currentPose, intake2);
     }
 
     private Path IntakeMove2() {
-        return line(intake2, intake).linear(intake2, intake);
+        return line(intake2, intake3).linear(intake2, intake3);
     }
 
     private Path GoToIntake() {
-        return line(Constants.PosesConstants.pointToShootB, readyForIntake).linear(Constants.PosesConstants.pointToShootB, readyForIntake);
+        return curve(Constants.PosesConstants.pointToShootB, controlPoint, readyForIntake).linear(Constants.PosesConstants.pointToShootB, readyForIntake);
     }
 
     private Path Intake() {
-        return  line(readyForIntake, intake).linear(readyForIntake, intake).with(org.firstinspires.ftc.teamcode.pedro.Constants.foresightConfig.maxPathSpeed.at(0.1));
+        return  line(readyForIntake, intake1).linear(readyForIntake, intake1).with(org.firstinspires.ftc.teamcode.pedro.Constants.foresightConfig.maxPathSpeed.at(0.2));
     }
 
     private Path ReadyToShoot2() {
@@ -116,7 +135,7 @@ public class Auto2 extends GlobalOpMode {
     }
 
     private Path ReadyToTravel() {
-        return line(intake, readyToTravelPose).linear(intake, readyToTravelPose);
+        return line(intake3, readyToTravelPose).linear(intake3, readyToTravelPose);
     }
     private Path park() {
         return  curve(Constants.PosesConstants.pointToShootA, controlPointPark, parkPoint).linear(Constants.PosesConstants.pointToShootB, parkPoint);

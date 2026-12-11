@@ -16,29 +16,18 @@ import org.firstinspires.ftc.teamcode.Utilities.Constants;
 
 public class AutoSubsystem extends SubsystemBase {
     private final Follower follower;
-    private final Telemetry telemetry;
-    private AllianceSelector allianceSelector;
     private DrivePowers powers;
-    private double driveMultiplier;
 
     public static Pose currentPose = new Pose(0,0,0);
-    public AutoSubsystem(Follower follower, AllianceSelector allianceSelector, Telemetry telemetry) {
+    public AutoSubsystem(Follower follower) {
         this.follower = follower;
-        this.telemetry = telemetry;
-        this.allianceSelector = allianceSelector;
     }
 
     public void driveFollower(Gamepad gamepad) {
-        if (gamepad.left_bumper) {
-            driveMultiplier = Constants.DriveConstants.slowDrive;
-        } else {
-            driveMultiplier = 1;
-        }
-
         powers = ManualDrive.fieldCentric(
-                -gamepad.left_stick_y * driveMultiplier,
-                -gamepad.left_stick_x * driveMultiplier,
-                -gamepad.right_stick_x * driveMultiplier,
+                -gamepad.left_stick_y,
+                -gamepad.left_stick_x,
+                -gamepad.right_stick_x,
                 follower.pose().heading()
         );
 

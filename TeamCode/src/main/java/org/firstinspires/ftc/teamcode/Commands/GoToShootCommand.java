@@ -56,6 +56,6 @@ public class GoToShootCommand extends CommandBase {
         }
     }
     private Path path(Pose desiredPose) {
-        return Paths.line(currentPose, desiredPose).linear(currentPose, desiredPose);
+        return Paths.line(currentPose, desiredPose).linear(currentPose, desiredPose).with(org.firstinspires.ftc.teamcode.pedro.Constants.foresightConfig.maxPathSpeed.at(1.0));
     }
 }
